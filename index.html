@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match It!</title>
+    <link rel="stylesheet" href="App.css">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <header>
+            <h1>Match It! ♡</h1>
+            <p>Find the matching cards</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-box">
+                <span>Moves</span>
+                <h3 id="moves">0</h3>
+            </div>
+
+            <div class="info-box">
+                <span>Matches</span>
+                <h3 id="matches">0 / 3</h3>
+            </div>
+            <div class="info-box">
+    <span>Time</span>
+    <h3 id="timer">00:00</h3>
+</div>
+        </div>
+
+        <div class="cards-container" id="cards">
+        </div>
+
+        <button id="restart">↻ Restart Game</button>
+
+        <p id="message">Find all matching pairs!</p>
+
+    </div>
+
+    <script src="App.js"></script>
+</body>
+</html>

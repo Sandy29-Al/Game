@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe4f1, #e9d8ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: white;
+    width: 100%;
+    max-width: 430px;
+    padding: 30px 22px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 35px #b98bb855;
+}
+
+header h1 {
+    color: #b65b9c;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #9c82aa;
+    margin-bottom: 25px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 25px;
+}
+
+.info-box {
+    background: #fff0f8;
+    padding: 12px 25px;
+    border-radius: 15px;
+    color: #a64e8c;
+}
+
+.info-box span {
+    font-size: 13px;
+}
+
+.info-box h3 {
+    margin-top: 5px;
+    font-size: 22px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.card {
+    height: 105px;
+    background: linear-gradient(145deg, #e7b5dc, #bba1e8);
+    border-radius: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+    box-shadow: 0 4px 10px #c9a1d555;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card.flipped,
+.card.matched {
+    background: #fff0f8;
+    color: #a64e8c;
+}
+
+.card.matched {
+    border: 2px solid #d88bc2;
+    cursor: default;
+}
+
+#restart {
+    margin-top: 25px;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 25px;
+    background: #c77bb3;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#restart:hover {
+    background: #a95592;
+}
+
+#message {
+    color: #a16d9b;
+    margin-top: 18px;
+}
+/* Card Flip Animation */
+
+.card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s, background 0.3s;
+}
+
+.card.flipped {
+    transform: rotateY(180deg);
+    background: #fff0f8;
+}
+
+.card.matched {
+    border: 2px solid #d88bc2;
+    box-shadow: 0 0 15px #e7a9d8;
+    animation: matchPop 0.4s ease;
+}
+
+@keyframes matchPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+/* Timer */
+
+.timer {
+    color: #a64e8c;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Winning Effect */
+
+.win-effect {
+    animation: winPulse 0.7s infinite alternate;
+}
+
+@keyframes winPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+}
+
+/* Responsive */
+
+@media (max-width: 400px) {
+    .card {
+        height: 85px;
+    }
+}
